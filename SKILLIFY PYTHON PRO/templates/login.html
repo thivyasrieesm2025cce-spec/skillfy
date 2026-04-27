@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Skillify</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .login-container {
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .google-btn {
+            background: white !important;
+            color: #555 !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+        }
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            color: #bbb;
+            position: relative;
+        }
+        .divider::before, .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: var(--glass-border);
+        }
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+    </style>
+</head>
+<body>
+    <div class="container login-container">
+        <header>
+            <h1>Skillify</h1>
+            <p>Sign in to start learning</p>
+        </header>
+
+        <div class="input-section">
+            <div class="form-group">
+                <label for="username">Full Name</label>
+                <input type="text" id="username" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email ID</label>
+                <input type="email" id="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="••••••••" required>
+            </div>
+
+            <button id="loginBtn">Sign In</button>
+            
+            <div class="divider">OR</div>
+
+            <button class="google-btn" id="googleLogin">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20">
+                Continue with Google
+            </button>
+        </div>
+
+        <p style="text-align: center; margin-top: 1.5rem; color: #ccc; font-size: 0.9rem;">
+            Don't have an account? <a href="#" style="color: var(--accent-color); text-decoration: none; font-weight: 600;">Sign Up</a>
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('loginBtn').addEventListener('click', async () => {
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!username || !email || !password) {
+                alert('Please fill all fields');
+                return;
+            }
+
+            const response = await fetch('/auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, email, password })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                window.location.href = '/';
+            } else {
+                alert(data.error);
+            }
+        });
+
+        document.getElementById('googleLogin').addEventListener('click', () => {
+            // Mock Google Login
+            document.getElementById('username').value = "Guest User";
+            document.getElementById('email').value = "guest@example.com";
+            document.getElementById('password').value = "password123";
+            document.getElementById('loginBtn').click();
+        });
+    </script>
+</body>
+</html>

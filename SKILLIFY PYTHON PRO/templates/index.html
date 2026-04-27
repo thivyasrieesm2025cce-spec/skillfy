@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillify | Easy Learning for Everyone</title>
+    <meta name="description" content="Skillify helps you learn any skill with simple lessons and videos.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <p style="color: var(--accent-color); font-weight: 600;">Welcome, {{ user }}!</p>
+                <a href="/logout" style="color: #ff4b2b; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Logout</a>
+            </div>
+            <h1>Skillify</h1>
+            <p>Learn anything in 5-10 minutes.</p>
+        </header>
+
+        <div class="input-section">
+            <div class="form-group">
+                <label for="topic">What do you want to learn?</label>
+                <input type="text" id="topic" placeholder="e.g. Python, Space, Cooking..." autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="difficulty">Level</label>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="medium">Medium</option>
+                </select>
+            </div>
+
+            <button id="getLessonBtn">Show Lesson</button>
+        </div>
+
+        <div class="loader" id="loader">
+            <div class="spinner"></div>
+            <p>Finding your lesson...</p>
+        </div>
+
+        <div class="result-section" id="resultSection">
+            <div class="lesson-card">
+                <div class="lesson-header">
+                    <span class="badge badge-difficulty" id="resDifficulty">Easy</span>
+                </div>
+                
+                <h2 class="lesson-title" id="resTitle">Lesson Title</h2>
+                <p class="lesson-meta">Time: <span id="resDuration">5 mins</span></p>
+
+                <!-- Content FIRST -->
+                <div class="lesson-content" id="resContent" style="margin-bottom: 2.5rem;">
+                    Lesson points will appear here...
+                </div>
+
+                <!-- Video BELOW Content -->
+                <div class="video-container" id="videoContainer" style="display: none;">
+                    <iframe id="lessonVideo" width="100%" height="400" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
